@@ -368,10 +368,10 @@ class ImageViewer(QWidget):
         self.contrast_label.setText(f"Contrast: {self.contrast_slider.value()}")
 
     """Next three function convert to 8 bit and do exposure and contrast
-    calculation. The order is a stated: Exposure/Contrast, then 8 bit converstion
+    calculation. The order is a stated: Exposure/Contrast, then 8 bit conversion
     This will preserve the appearance and will allow for more adjustment"""
 
-    # function to calculate teh amount of exposure and contrast the imahe
+    # function to calculate teh amount of exposure and contrast the image
     # should get based on the slider value input
     def _apply_adjustments(self, arr: np.ndarray) -> np.ndarray:
         # Set the exposure and contrast sliders value to ev and cv
@@ -387,7 +387,7 @@ class ImageViewer(QWidget):
         max_pixel = float(np.max(new_arr))
         pixel_range = max_pixel - min_pixel
         # check to see if the pixel arent all equal
-        # cant divied by 0
+        # cant divide by 0
         if pixel_range != 0:
             # normalize all the images in the array
             new_arr = (new_arr - min_pixel) / pixel_range
