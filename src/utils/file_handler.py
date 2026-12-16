@@ -191,7 +191,7 @@ class ImageStackHandler:
 
     def associate_with_experiment(self, experiment: Experiment) -> None:
         self._experiment = experiment
-        # keeps that path and loads the path to images when loading an expirement
+        # keeps that path and loads the path to images when loading an experiment
         experiment.image_count = len(self.files)
         if self.files:
             experiment.image_stack_path = str(Path(self.files[0]).parent)
