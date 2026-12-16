@@ -371,13 +371,13 @@ class ImageViewer(QWidget):
     calculation. The order is a stated: Exposure/Contrast, then 8 bit conversion
     This will preserve the appearance and will allow for more adjustment"""
 
-    # function to calculate teh amount of exposure and contrast the image
+    # function to calculate the amount of exposure and contrast the image
     # should get based on the slider value input
     def _apply_adjustments(self, arr: np.ndarray) -> np.ndarray:
         # Set the exposure and contrast sliders value to ev and cv
         ev = self.exposure_slider.value()
         cv = self.contrast_slider.value()
-        # stores the orignal image data type
+        # stores the original image data type
         orig_dtype = arr.dtype
         # convert the image to float32 and saves it as a new array
         # copy=false stop the automatic saving of this array from astype(),
@@ -386,18 +386,18 @@ class ImageViewer(QWidget):
         min_pixel = float(np.min(new_arr))
         max_pixel = float(np.max(new_arr))
         pixel_range = max_pixel - min_pixel
-        # check to see if the pixel arent all equal
-        # cant divide by 0
+        # check to see if the pixel aren't all equal
+        # can't divide by 0
         if pixel_range != 0:
             # normalize all the images in the array
             new_arr = (new_arr - min_pixel) / pixel_range
         else:
-            # if the orignal image data type is a integer image
+            # if the original image data type is a integer image
             # This is because float and integer data type normalize differently
             if np.issubdtype(orig_dtype, np.integer):
                 # get the max out of the image arr
                 max_possible = float(np.iinfo(orig_dtype).max)
-                # normailze the image
+                # normalize the image
                 new_arr = new_arr / max_possible
             else:
                 # the image is normalized
