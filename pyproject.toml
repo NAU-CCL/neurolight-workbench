@@ -71,3 +71,10 @@ show_missing = true
 skip_covered = true
 fail_under = 0
 
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes,*.lock'
+check-hidden = true
+# ignore-regex = ''
+# ignore-words-list = ''
