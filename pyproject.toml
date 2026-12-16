@@ -74,7 +74,10 @@ fail_under = 0
 
 [tool.codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = '.git,.gitignore,.gitattributes,*.lock'
+skip = '.git,.git-meta,.gitignore,.gitattributes,.*cache,.venv,.tox,.eggs,*.egg-info,__pycache__,*/build/*,dist,*.lock,*.pdf,*.svg'
 check-hidden = true
 # ignore-regex = ''
-# ignore-words-list = ''
+# trough - signal trough (opposite of peak), not "through"
+# datas - PyInstaller spec attribute/variable name
+# nd - test variable short for neuron_detection
+ignore-words-list = 'trough,datas,nd'
